@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: opalchat-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ENV
+        value: PROD
+      - key: PORT
+        value: 8080
+      - key: MEDIA_DIR
+        value: /app/uploads
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: opalchat-db
+          property: connectionString
+
+databases:
+  - name: opalchat-db
+    plan: free

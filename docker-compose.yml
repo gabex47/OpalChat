@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: opalchat
+      POSTGRES_USER: opalchat
+      POSTGRES_PASSWORD: opalchat
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opalchat -d opalchat"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ENV: DEV
+      PORT: 8080
+      DATABASE_URL: postgres://opalchat:opalchat@db:5432/opalchat?sslmode=disable
+      JWT_SECRET: dev-compose-change-me
+      MEDIA_DIR: /app/uploads
+    ports:
+      - "8080:8080"
+    volumes:
+      - media_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  media_data:

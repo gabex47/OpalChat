@@ -1,0 +1,12 @@
+{
+  "name": "OpalChat",
+  "short_name": "OpalChat",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FAFBF8",
+  "theme_color": "#0E7C66",
+  "description": "Username-first direct messaging.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}

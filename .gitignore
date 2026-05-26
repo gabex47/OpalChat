@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+
+# Environment
+.env
+*.env.local
+
+# Uploads and local data
+uploads/
+backend/uploads/
+*.db
+*.sqlite
+
+# Go
+backend/bin/
+backend/tmp/
+backend/*.test
+backend/coverage.out
+
+# Flutter and Dart
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/build/
+frontend/coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Docker
+docker-compose.override.yml
